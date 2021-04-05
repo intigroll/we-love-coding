@@ -9,9 +9,9 @@ import { MatInputModule } from '@angular/material/input/';
 
 import { AppRoutingModule } from './app-routing.module';
 import AppComponent from './app.component';
-import HeaderComponent from './components/header/header.component';
 import SearchbarComponent from './components/searchbar/searchbar.component';
 import IconButtonComponent from './components/icon-button/icon-button.component';
+import HeaderComponent from './components/header/header.component';
 
 @NgModule({
   declarations: [
