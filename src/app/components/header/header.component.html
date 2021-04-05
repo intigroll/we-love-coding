@@ -1,15 +1,12 @@
 <mat-toolbar color="primary">
-  <button *ngIf="currentLayoutSizes.xsmall || currentLayoutSizes.small" mat-fab mat-flat-button color="primary" aria-label="navigation menu">
+  <button *ngIf="currentLayoutSizes.xsmall" mat-fab mat-flat-button color="primary" aria-label="navigation menu">
     <mat-icon>menu</mat-icon>
   </button>
   <span *ngIf="!currentLayoutSizes.xsmall">We Love Coding</span>
   <span *ngIf="currentLayoutSizes.xsmall">We &hearts; Coding</span>
   <span class="spacer"></span>
-  <div *ngIf="currentLayoutSizes.medium || currentLayoutSizes.large">
-    <input matInput placeholder="Search">
-    <mat-icon>search</mat-icon>
-  </div>
-  <button *ngIf="currentLayoutSizes.medium || currentLayoutSizes.large" mat-flat-button color="primary" aria-label="artists comparison">
+  <app-searchbar [currentLayoutSizes]="currentLayoutSizes"></app-searchbar>
+  <button *ngIf="currentLayoutSizes.medium ||currentLayoutSizes.large" mat-flat-button color="primary" aria-label="artists comparison">
     <span>Vergleich</span>
     <mat-icon matSuffix>compare</mat-icon>
   </button>

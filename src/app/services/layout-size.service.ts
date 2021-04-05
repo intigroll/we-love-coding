@@ -1,6 +1,6 @@
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Injectable } from '@angular/core';
-import { Subject } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 
 import { LayoutSizes } from '../types/layoutSizes/layout-sizes';
 
@@ -13,7 +13,7 @@ export default class LayoutSizeService {
     large: false,
   }
 
-  currentLayoutSizeChanged = new Subject<LayoutSizes>();
+  currentLayoutSizeChanged = new BehaviorSubject<LayoutSizes>(this.currentLayoutSize);
 
   constructor(private breakpointObserver: BreakpointObserver) {
     breakpointObserver.observe([

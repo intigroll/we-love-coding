@@ -1,8 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
-// eslint-disable-next-line
 import LayoutSizeService from 'src/app/services/layout-size.service';
-// eslint-disable-next-line
 import { LayoutSizes } from 'src/app/types/layoutSizes/layout-sizes';
 
 @Component({
@@ -20,8 +18,10 @@ export default class HeaderComponent implements OnInit {
     medium: false,
     large: false,
   };
-  // eslint-disable-next-line
-  constructor(private lss: LayoutSizeService) { }
+
+  constructor(private lss: LayoutSizeService) {
+    // nothing to do.
+  }
 
   ngOnInit():void {
     this.subscription = this.lss.currentLayoutSizeChanged

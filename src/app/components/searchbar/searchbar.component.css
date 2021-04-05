@@ -1,0 +1,38 @@
+.container {
+  display: flex;
+}
+
+.searchbar {
+  width: 30em;
+  border-radius: 5px;
+  background-color: #2e2e2e7a;
+  border: none;
+  font-size: 1rem;
+  margin-right: 0.5em;
+}
+
+.searchbar:focus {
+  outline: none;
+  width: 30em;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  text-align: right;
+}
+
+.searchbar::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+  color: #fff;
+  opacity: 1; /* Firefox */
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 0.5em;
+  text-align: right;
+}
+
+.searchbar:-ms-input-placeholder { /* Internet Explorer 10-11 */
+  color: #fff;
+}
+
+.searchbar::-ms-input-placeholder { /* Microsoft Edge */
+  color: #fff;
+}
