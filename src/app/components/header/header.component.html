@@ -1,18 +1,37 @@
-<mat-toolbar color="primary">
-  <button 
-    *ngIf = "currentLayoutSizes.xsmall" 
-    aria-label = "navigation menu"
-    mat-fab mat-flat-button color = "primary" 
-  >
-    <mat-icon>menu</mat-icon>
-  </button>
-  <span *ngIf = "!currentLayoutSizes.xsmall">We Love Coding</span>
-  <span *ngIf = "currentLayoutSizes.xsmall">We &hearts; Coding</span>
-  <span class = "spacer"></span>
-  <app-searchbar [currentLayoutSizes] = "currentLayoutSizes"></app-searchbar>
-  <app-icon-button 
-    buttonText = "Vergleich" 
-    buttonIcon = "compare"
-    [currentLayoutSizes] = "currentLayoutSizes" 
-  ></app-icon-button>
-</mat-toolbar>
+<!-- <mat-sidenav-container>
+  <mat-sidenav #sidenav mode="side" position="start">
+    left panel
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <a href="#">Item</a>
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container> -->
+
+<!-- <mat-drawer-container color="primary">
+  <mat-drawer #drawer position="start" opened mode="over" fixedViewPort="true">I'm a drawer</mat-drawer>
+  <mat-drawer-content>
+  </mat-drawer-content>
+</mat-drawer-container> -->
+<div>
+  <mat-toolbar color="primary">
+    <button 
+      *ngIf = "currentLayoutSizes.xsmall" 
+      aria-label = "navigation menu"
+      mat-fab mat-flat-button color = "primary"
+      (click) = "onClick()"
+    >
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span *ngIf = "!currentLayoutSizes.xsmall">We Love Coding</span>
+    <span *ngIf = "currentLayoutSizes.xsmall">We &hearts; Coding</span>
+    <span class = "spacer"></span>
+    <app-searchbar [expression] = "currentLayoutSizes.medium || currentLayoutSizes.large"></app-searchbar>
+    <app-icon-button 
+      buttonText = "Vergleich" 
+      buttonIcon = "compare"
+      [expression] = "!(currentLayoutSizes.xsmall || currentLayoutSizes.small)" 
+    ></app-icon-button>
+  </mat-toolbar>
+  <app-side-navigation [currentLayoutSizes]="currentLayoutSizes" [opened]="opened"></app-side-navigation>
+</div>

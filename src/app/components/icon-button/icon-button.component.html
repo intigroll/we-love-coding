@@ -1,4 +1,6 @@
-<button *ngIf="currentLayoutSizes.medium || currentLayoutSizes.large" mat-flat-button color="primary" aria-label="artists comparison">
-  {{buttonText}}
-  <mat-icon>{{buttonIcon}}</mat-icon>
-</button>
+<div *ngIf="expression">
+  <button mat-flat-button color="primary" aria-label="artists comparison">
+    {{buttonText}}
+    <mat-icon>{{buttonIcon}}</mat-icon>
+  </button>
+</div>

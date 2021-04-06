@@ -17,4 +17,6 @@ export default class IconButtonComponent {
   @Input() buttonText: string = '';
 
   @Input() buttonIcon: string = '';
+
+  @Input() expression: boolean = false;
 }

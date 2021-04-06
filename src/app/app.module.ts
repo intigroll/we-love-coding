@@ -6,12 +6,16 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input/';
+import { MatSidenavModule } from '@angular/material/sidenav/';
+import { MatListModule } from '@angular/material/list/';
 
 import { AppRoutingModule } from './app-routing.module';
 import AppComponent from './app.component';
 import SearchbarComponent from './components/searchbar/searchbar.component';
 import IconButtonComponent from './components/icon-button/icon-button.component';
 import HeaderComponent from './components/header/header.component';
+import SideNavigationComponent from './components/side-navigation/side-navigation.component';
+import OpenSidenavService from './services/open-sidenav.service';
 
 @NgModule({
   declarations: [
@@ -19,6 +23,7 @@ import HeaderComponent from './components/header/header.component';
     HeaderComponent,
     SearchbarComponent,
     IconButtonComponent,
+    SideNavigationComponent,
   ],
   imports: [
     BrowserModule,
@@ -29,6 +34,8 @@ import HeaderComponent from './components/header/header.component';
     MatButtonModule,
     MatIconModule,
     MatInputModule,
+    MatSidenavModule,
+    MatListModule,
   ],
   providers: [],
   bootstrap: [AppComponent],

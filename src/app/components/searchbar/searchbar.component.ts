@@ -13,4 +13,6 @@ export default class SearchbarComponent {
     medium: false,
     large: false,
   };
+
+  @Input() expression: boolean = false;
 }

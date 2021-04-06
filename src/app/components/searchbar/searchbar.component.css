@@ -1,23 +1,29 @@
 .container {
   display: flex;
 }
-
+@media(max-width: 600px) {
+  .searchbar { 
+    width: 15em;
+  }
+}
+@media(min-width: 600px) {
+  .searchbar { 
+    width: 30em;
+  }
+}
 .searchbar {
-  width: 30em;
   border-radius: 5px;
   background-color: #2e2e2e7a;
   border: none;
   font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  text-align: right;
   margin-right: 0.5em;
 }
 
 .searchbar:focus {
   outline: none;
-  width: 30em;
-  font-size: 1rem;
-  font-weight: bold;
-  color: #fff;
-  text-align: right;
 }
 
 .searchbar::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
