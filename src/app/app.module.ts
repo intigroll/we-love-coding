@@ -8,6 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input/';
 import { MatSidenavModule } from '@angular/material/sidenav/';
 import { MatListModule } from '@angular/material/list/';
+import { MatGridListModule } from '@angular/material/grid-list';
 
 import { AppRoutingModule } from './app-routing.module';
 import AppComponent from './app.component';
@@ -16,6 +17,7 @@ import IconButtonComponent from './components/icon-button/icon-button.component'
 import HeaderComponent from './components/header/header.component';
 import SideNavigationComponent from './components/side-navigation/side-navigation.component';
 import MusicianListViewComponent from './components/musician-list-view/musician-list-view.component';
+import MusicianListItemComponent from './components/musician-list-item/musician-list-item.component';
 
 @NgModule({
   declarations: [
@@ -25,6 +27,7 @@ import MusicianListViewComponent from './components/musician-list-view/musician-
     IconButtonComponent,
     SideNavigationComponent,
     MusicianListViewComponent,
+    MusicianListItemComponent,
   ],
   imports: [
     BrowserModule,
@@ -37,6 +40,7 @@ import MusicianListViewComponent from './components/musician-list-view/musician-
     MatInputModule,
     MatSidenavModule,
     MatListModule,
+    MatGridListModule,
   ],
   providers: [],
   bootstrap: [AppComponent],
