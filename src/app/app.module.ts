@@ -15,7 +15,7 @@ import SearchbarComponent from './components/searchbar/searchbar.component';
 import IconButtonComponent from './components/icon-button/icon-button.component';
 import HeaderComponent from './components/header/header.component';
 import SideNavigationComponent from './components/side-navigation/side-navigation.component';
-import OpenSidenavService from './services/open-sidenav.service';
+import MusicianListViewComponent from './components/musician-list-view/musician-list-view.component';
 
 @NgModule({
   declarations: [
@@ -24,6 +24,7 @@ import OpenSidenavService from './services/open-sidenav.service';
     SearchbarComponent,
     IconButtonComponent,
     SideNavigationComponent,
+    MusicianListViewComponent,
   ],
   imports: [
     BrowserModule,
