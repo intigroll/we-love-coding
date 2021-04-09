@@ -1,6 +1,19 @@
 <div *ngIf="expression">
   <div class="container">
-    <input matInput placeholder="Search" class="searchbar" backgroundColor="primary">
+    <input 
+      #autocompleteInput
+      matInput
+      type='text'
+      class="searchbar"
+      placeholder="Search"
+      [formControl]="formControl"
+      backgroundColor="primary"
+      [matAutocomplete]="auto">
     <mat-icon>search</mat-icon>
+    <mat-autocomplete #auto="matAutocomplete">
+      <mat-option *ngFor="let artist of autoCompleteList" [value]="artist.name" (onSelectionChange)="userChoice($event)">
+        {{artist.name}}
+      </mat-option>
+    </mat-autocomplete>
   </div>
 </div>

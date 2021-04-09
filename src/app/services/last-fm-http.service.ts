@@ -12,6 +12,7 @@ import {
   getTopArtistsInXML,
   getTopArtistsByCountry,
   getTopArtistsByCountryInXML,
+  getSearchResultsForGivenArtist,
 } from '../consts/last-fm-urls';
 import { LastFmArtistsDTO } from '../types/lastFmArtists/last-fm-artists-dto';
 import { LastFmArtistDTO } from '../types/lastFmArtists/lastFmArtist/last-fm-artist-dto';
@@ -19,6 +20,7 @@ import { LastFmArtistImageDTO } from '../types/lastFmArtists/lastFmArtist/lastFm
 import { LastFmGeoTopArtistsDTO } from '../types/LastFmGeoTopArtists/last-fm-geo-top-artists';
 import { LastFmGeoTopArtistDTO } from '../types/LastFmGeoTopArtists/lastFmGeoTopArtist/last-fm-geo-top-artist-dto';
 import { LastFmGeoTopArtistImageDTO } from '../types/LastFmGeoTopArtists/lastFmGeoTopArtist/lastFmGeoTopArtistImage/last-fm-geo-top-artist-image-dto';
+import { LastFmSearchArtistResults } from '../types/SearchResults/last-fm-search-artist-results';
 
 @Injectable()
 export default class LastFmHttpService {
@@ -44,6 +46,17 @@ export default class LastFmHttpService {
     };
     return this.httpClient.get<LastFmGeoTopArtistsDTO>(
       LAST_FM_BASE_URL + getTopArtistsByCountry(LastFmApiSettings.apikey, 'germany'),
+      HTTP_HEADER,
+    );
+  }
+
+  getSearchResult(artistToLookFor: string): Observable<LastFmSearchArtistResults> {
+    HTTP_HEADER.params = {
+      page: 1,
+      limit: 10,
+    };
+    return this.httpClient.get<LastFmSearchArtistResults>(
+      LAST_FM_BASE_URL + getSearchResultsForGivenArtist(LastFmApiSettings.apikey, artistToLookFor),
       HTTP_HEADER,
     );
   }
