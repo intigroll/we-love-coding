@@ -25,7 +25,9 @@
         ],
         "import/no-unresolved": "off",
         "no-unused-vars":"warn",
-        "no-useless-constructor":"warn"
+        "no-useless-constructor":"warn",
+        "no-restricted-syntax": "off",
+        "class-methods-use-this": "off"
     },
     "settings": {
         "import/resolver": {

@@ -1,4 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { Subscription } from 'rxjs';
+import LastFmHttpService from 'src/app/services/last-fm-http.service';
+import { LastFmArtist } from 'src/app/types/lastFmArtists/lastFmArtist/last-fm-artist';
+import { LastFmGeoTopArtist } from 'src/app/types/LastFmGeoTopArtists/lastFmGeoTopArtist/last-fm-geo-top-artist';
 
 @Component({
   selector: 'app-musician-list-item',
@@ -6,24 +10,35 @@ import { Component } from '@angular/core';
   styleUrls: ['./musician-list-item.component.css'],
 })
 export default class MusicianListItemComponent {
+  @Input() artist: LastFmGeoTopArtist= {
+    image: [],
+    listeners: 0,
+    mbid: '',
+    name: '',
+    streamable: 0,
+    url: '',
+  };
+
   bandlogo = {
-    text: 'Image',
-    cols: 1,
+    cols: 2,
     rows: 2,
-    color: 'lightblue',
   };
 
   bandname = {
-    text: 'Bandname',
-    cols: 2,
+    cols: 10,
     rows: 1,
-    color: 'lightgreen',
   }
 
   info = {
-    text: 'Info',
-    cols: 2,
+    cols: 10,
     rows: 1,
-    color: 'lightpink',
+  }
+
+  constructor(private lfh: LastFmHttpService) {
+    // nothing to do.
+  }
+
+  goTo(url: string): void {
+    window.open(url);
   }
 }

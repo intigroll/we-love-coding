@@ -1,20 +1,22 @@
-<mat-grid-list cols="3" rowHeight="100px">
-  <mat-grid-tile
-    [colspan]="bandlogo.cols"
-    [rowspan]="bandlogo.rows"
-    [style.background]="bandlogo.color">
-      {{bandlogo.text}}
-  </mat-grid-tile>
-  <mat-grid-tile
-    [colspan]="bandname.cols"
-    [rowspan]="bandname.rows"
-    [style.background]="bandname.color">
-      {{bandname.text}}
-  </mat-grid-tile>
-  <mat-grid-tile
-    [colspan]="info.cols"
-    [rowspan]="info.rows"
-    [style.background]="info.color">
-      {{info.text}}
-  </mat-grid-tile>
+<mat-grid-list cols="12" rowHeight="3em">
+  <div>
+    <mat-grid-tile
+      [colspan]="bandlogo.cols"
+      [rowspan]="bandlogo.rows"
+      [style.background]="'#fff'">
+      <img src="{{artist.image[1].path}}">
+    </mat-grid-tile>
+    <mat-grid-tile
+      [colspan]="bandname.cols"
+      [rowspan]="bandname.rows"
+      [style.background]="'#fff'">
+        {{artist.name}} (<a (click)="goTo(artist.url)">Show on LastFM</a>)
+    </mat-grid-tile>
+    <mat-grid-tile
+      [colspan]="info.cols"
+      [rowspan]="info.rows"
+      [style.background]="'#fff'">
+        Zuhöhrer: {{artist.listeners}}
+    </mat-grid-tile>
+  </div>
 </mat-grid-list>

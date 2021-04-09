@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BrowserModule } from '@angular/platform-browser';
+import { HttpClientModule } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
@@ -9,7 +10,7 @@ import { MatInputModule } from '@angular/material/input/';
 import { MatSidenavModule } from '@angular/material/sidenav/';
 import { MatListModule } from '@angular/material/list/';
 import { MatGridListModule } from '@angular/material/grid-list';
-import { HttpClientModule } from '@angular/common/http';
+import { MatSelectModule } from '@angular/material/select/';
 
 import { AppRoutingModule } from './app-routing.module';
 import AppComponent from './app.component';
@@ -41,6 +42,7 @@ import MusicianListItemComponent from './components/musician-list-item/musician-
     MatInputModule,
     MatSidenavModule,
     MatListModule,
+    MatSelectModule,
     MatGridListModule,
     HttpClientModule,
   ],
