@@ -1,9 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatOptionSelectionChange } from '@angular/material/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
+
 import LastFmHttpService from 'src/app/services/last-fm-http.service';
-import { LastFmArtistsDTO } from 'src/app/types/lastFmArtists/last-fm-artists-dto';
 import { LastFmArtist } from 'src/app/types/lastFmArtists/lastFmArtist/last-fm-artist';
 import { LastFmArtistDTO } from 'src/app/types/lastFmArtists/lastFmArtist/last-fm-artist-dto';
 import { LayoutSizes } from 'src/app/types/layoutSizes/layout-sizes';
@@ -31,7 +32,11 @@ export default class SearchbarComponent implements OnInit {
 
   userInput: string = '';
 
-  constructor(private lfh: LastFmHttpService) {
+  constructor(
+    private lfh: LastFmHttpService,
+    private router: Router,
+    private activatedRoute: ActivatedRoute,
+  ) {
     // nothing to do.
   }
 
@@ -56,13 +61,13 @@ export default class SearchbarComponent implements OnInit {
   }
 
   userChoice(event: MatOptionSelectionChange): void {
-    console.log(event.source.value);
     let artist: LastFmArtist;
     const listItem: LastFmArtistDTO[] = this.autoCompleteList
       .filter((item: LastFmArtist) => item.name === event.source.value);
     if (listItem.length > 0) {
       artist = { ...listItem[0] };
-      console.log(artist);
+      this.formControl.setValue('');
+      this.router.navigate(['/details', artist.name]);
     }
   }
 }

@@ -1,5 +1,5 @@
 <mat-grid-list cols="12" rowHeight="3em">
-  <div>
+  <div (click)="openDetails(artist.name)">
     <mat-grid-tile
       [colspan]="bandlogo.cols"
       [rowspan]="bandlogo.rows"

@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 
 import LayoutSizeService from 'src/app/services/layout-size.service';
@@ -25,7 +26,12 @@ export default class HeaderComponent implements OnInit, OnDestroy {
 
   opened: boolean = false;
 
-  constructor(private lss: LayoutSizeService, private oss: OpenSidenavService) {
+  constructor(
+    private lss: LayoutSizeService,
+    private oss: OpenSidenavService,
+    private router: Router,
+    private activatedRoute: ActivatedRoute,
+  ) {
     // nothing to do.
   }
 
@@ -46,5 +52,9 @@ export default class HeaderComponent implements OnInit, OnDestroy {
 
   onClick(): void {
     this.oss.changeSidenavStatus();
+  }
+
+  navigate(): void {
+    this.router.navigate(['/']);
   }
 }

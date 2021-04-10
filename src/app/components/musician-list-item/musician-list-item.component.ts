@@ -1,7 +1,6 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { Component, Input } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import LastFmHttpService from 'src/app/services/last-fm-http.service';
-import { LastFmArtist } from 'src/app/types/lastFmArtists/lastFmArtist/last-fm-artist';
 import { LastFmGeoTopArtist } from 'src/app/types/LastFmGeoTopArtists/lastFmGeoTopArtist/last-fm-geo-top-artist';
 
 @Component({
@@ -34,11 +33,19 @@ export default class MusicianListItemComponent {
     rows: 1,
   }
 
-  constructor(private lfh: LastFmHttpService) {
+  constructor(
+    private lfh: LastFmHttpService,
+    private router: Router,
+    private activatedRoute: ActivatedRoute,
+  ) {
     // nothing to do.
   }
 
   goTo(url: string): void {
     window.open(url);
+  }
+
+  openDetails(artistName: string): void {
+    this.router.navigate(['/details', artistName]);
   }
 }

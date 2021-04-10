@@ -8,8 +8,8 @@
     >
       <mat-icon>menu</mat-icon>
     </button>
-    <span *ngIf = "!currentLayoutSizes.xsmall">We Love Coding</span>
-    <span *ngIf = "currentLayoutSizes.xsmall">We &hearts; Coding</span>
+    <span (click)="navigate()" *ngIf = "!currentLayoutSizes.xsmall">We Love Coding</span>
+    <span (click)="navigate()" *ngIf = "currentLayoutSizes.xsmall">We &hearts; Coding</span>
     <span class = "spacer"></span>
     <app-searchbar [expression] = "currentLayoutSizes.medium || currentLayoutSizes.large"></app-searchbar>
     <app-icon-button 

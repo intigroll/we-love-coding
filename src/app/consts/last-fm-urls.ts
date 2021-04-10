@@ -6,3 +6,5 @@ export const getTopArtistsByCountry = (apikey: string, country: string) => `?met
 export const getTopArtistsByCountryInXML = (apikey: string, country: string) => `?method=geo.gettopartists&country=${country}&api_key=${apikey}`;
 export const getSearchResultsForGivenArtist = (apikey: string, artistToLookFor: string) => `?method=artist.search&artist=${artistToLookFor}&api_key=${apikey}&format=json`;
 export const getSearchResultsForGivenArtistInXML = (apikey: string, artistToLookFor: string) => `?method=artist.search&artist=${artistToLookFor}&api_key=${apikey}`;
+export const getArtistDetails = (apikey: string, artistName: string) => `?method=artist.getinfo&artist=${artistName}&api_key=${apikey}&lang="de"&format=json`;
+export const getArtistDetailsInXML = (apikey: string, artistName: string) => `?method=artist.getinfo&artist=${artistName}&api_key=${apikey}&lang="de"`;
