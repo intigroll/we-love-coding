@@ -1,3 +1,34 @@
 img {
   border-radius: 50px;
 }
+
+.tile-container {
+  display: flex;
+}
+
+.tile-band {
+  flex: 0 1 auto;
+}
+
+.tile-bandlogo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100px;
+  height: 90px;
+  line-height: 0;
+}
+
+.tile-band-information {
+  flex: 1 1 100%;
+  position: relative;
+  padding: 15px;
+  border: 3px solid #7b1fa2;
+  border-radius: 5px;
+}
+
+.tile-band-details,
+.tile-band-last-fm-link {
+  cursor: pointer;
+}

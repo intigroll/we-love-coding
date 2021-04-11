@@ -1,25 +1,18 @@
-.container {
-  display: flex;
+span {
+  padding: 10px;
 }
-@media(max-width: 600px) {
-  .searchbar { 
-    width: 15em;
-  }
-}
-@media(min-width: 600px) {
-  .searchbar { 
-    width: 30em;
-  }
-}
+
 .searchbar {
-  border-radius: 5px;
-  background-color: #2e2e2e7a;
+  width: 100%;
+  color: #fff;
+  height: 2em;
   border: none;
   font-size: 1rem;
-  font-weight: bold;
-  color: #fff;
   text-align: right;
+  font-weight: bold;
   margin-right: 0.5em;
+  border-radius: 5px;
+  background-color: #2e2e2e7a;
 }
 
 .searchbar:focus {
@@ -28,11 +21,11 @@
 
 .searchbar::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
   color: #fff;
-  opacity: 1; /* Firefox */
-  font-weight: bold;
-  font-size: 1rem;
   padding: 0.5em;
+  opacity: 1; /* Firefox */
+  font-size: 1rem;
   text-align: right;
+  font-weight: bold;
 }
 
 .searchbar:-ms-input-placeholder { /* Internet Explorer 10-11 */
@@ -41,4 +34,14 @@
 
 .searchbar::-ms-input-placeholder { /* Microsoft Edge */
   color: #fff;
+}
+
+@media (max-width: 600px) {
+  .searchbar {
+    width: 15em;
+    height: 2em;
+    border: 1px solid #69f0ae;
+    box-shadow: 0px 0px 5px 1px #69f0ae;
+    margin-left: 10px;
+  }
 }

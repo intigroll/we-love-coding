@@ -1,10 +1,9 @@
-<mat-sidenav-container *ngIf="opened" class="example-sidenav-container">
+<mat-sidenav-container status="sidenav.toggle()">
   <mat-sidenav 
-    mode="over"
-    fixedInViewport="true"
+    #sidenav
+    mode='over'
     fixedTopGap="56"
-    opened="opened"
-  >
+    [opened]="status">
     <mat-nav-list>
       <app-searchbar [expression] = "currentLayoutSizes.small || currentLayoutSizes.xsmall"></app-searchbar>
       <app-icon-button 
@@ -14,6 +13,4 @@
       ></app-icon-button>
     </mat-nav-list>
   </mat-sidenav>
-  <mat-sidenav-content>
-  </mat-sidenav-content>
 </mat-sidenav-container>

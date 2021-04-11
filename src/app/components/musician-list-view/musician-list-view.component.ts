@@ -1,5 +1,15 @@
 import { Component } from '@angular/core';
 import { Subscription } from 'rxjs';
+import {
+  trigger,
+  transition,
+  style,
+  animate,
+  query,
+  stagger,
+  keyframes,
+} from '@angular/animations';
+
 import LastFmHttpService from 'src/app/services/last-fm-http.service';
 import { Country } from 'src/app/types/Country/country';
 import { LastFmGeoTopArtistsDTO } from 'src/app/types/LastFmGeoTopArtists/last-fm-geo-top-artists';
@@ -11,6 +21,23 @@ import { LastFmGeoTopArtistImageDTO } from 'src/app/types/LastFmGeoTopArtists/la
   templateUrl: './musician-list-view.component.html',
   styleUrls: ['./musician-list-view.component.css'],
   providers: [LastFmHttpService],
+  animations: [trigger('listAnimation', [
+    transition('* => *', [
+      query(':enter', style({ opacity: 0 }), { optional: true }),
+      query(':enter', stagger('300ms', [
+        animate('1s ease-in', keyframes([
+          style({ opacity: 0, transform: 'translateY(-75%)', offset: 0 }),
+          style({ opacity: 0.5, transform: 'translateY(35px)', offset: 0.3 }),
+          style({ opacity: 1, transform: 'translateY(0)', offset: 1.0 }),
+        ]))]), { optional: true }),
+      query(':leave', stagger('300ms', [
+        animate('1s ease-in', keyframes([
+          style({ opacity: 1, transform: 'translateY(0)', offset: 0 }),
+          style({ opacity: 0.5, transform: 'translateY(35px)', offset: 0.3 }),
+          style({ opacity: 0, transform: 'translateY(-75%)', offset: 1.0 }),
+        ]))]), { optional: true }),
+    ]),
+  ])],
 })
 export default class MusicianListViewComponent {
   countries: Country[] = [
@@ -72,6 +99,13 @@ export default class MusicianListViewComponent {
 
   onSelectionChanged(country: string): void {
     this.selectedCountry = country;
-    this.fetchArtists();
+    this.clearlastFmGeoTopArtists();
+    setTimeout(() => {
+      this.fetchArtists();
+    }, 3000);
+  }
+
+  clearlastFmGeoTopArtists(): void {
+    this.lastFmGeoTopArtists = [];
   }
 }

@@ -1,14 +1,11 @@
 import {
   Component,
-  ElementRef,
   Input,
   OnDestroy,
   OnInit,
-  Output,
   ViewChild,
-  EventEmitter,
 } from '@angular/core';
-import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
+import { MatSidenav } from '@angular/material/sidenav';
 import { Subscription } from 'rxjs';
 import OpenSidenavService from 'src/app/services/open-sidenav.service';
 import { LayoutSizes } from 'src/app/types/layoutSizes/layout-sizes';
@@ -17,7 +14,7 @@ import { LayoutSizes } from 'src/app/types/layoutSizes/layout-sizes';
   selector: 'app-side-navigation',
   templateUrl: './side-navigation.component.html',
   styleUrls: ['./side-navigation.component.css'],
-  providers: [OpenSidenavService],
+  providers: [],
 })
 export default class SideNavigationComponent implements OnInit, OnDestroy {
   @Input() currentLayoutSizes: LayoutSizes = {
@@ -29,9 +26,11 @@ export default class SideNavigationComponent implements OnInit, OnDestroy {
 
   @Input() opened: boolean = false;
 
+  @ViewChild('sidenav') sidenav!: MatSidenav;
+
   ossSubscription: Subscription = new Subscription();
 
-  status: boolean = false;
+  @Input() status: boolean = false;
 
   constructor(private oss: OpenSidenavService) {
     // nothing to do.
@@ -44,7 +43,14 @@ export default class SideNavigationComponent implements OnInit, OnDestroy {
       });
   }
 
+  ngAfterViewInit(): void {
+  }
+
   ngOnDestroy(): void {
     this.ossSubscription.unsubscribe();
+  }
+
+  toggle(): void {
+    this.sidenav.toggle();
   }
 }

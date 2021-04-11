@@ -1,15 +1,14 @@
 import { Injectable } from '@angular/core';
-import { MatSidenav } from '@angular/material/sidenav';
-import { BehaviorSubject, Subject } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable()
 export default class OpenSidenavService {
-  open: boolean = false;
+  open: boolean = true;
 
   sidenavStatusChanged: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(this.open);
 
-  changeSidenavStatus(): void {
-    this.open = !this.open;
+  changeSidenavStatus(status: boolean): void {
+    this.open = status;
     this.sidenavStatusChanged.next(this.open);
   }
 }

@@ -1,0 +1,31 @@
+.holy-grail-layout {
+  display: flex;
+  flex-flow: row wrap;
+}
+
+header {
+  order: 1;
+  flex: 0 1 100%;
+}
+
+nav {
+  order: 2;
+  flex: 0 1 200px;
+}
+
+main {
+  order: 3;
+  flex: 1;
+  min-height: 500px;
+}
+
+aside {
+  order: 4;
+  flex: 0 1 200px;
+}
+
+footer {
+  order: 5;
+  height: 100px;
+  flex: 0 1 100%;
+}

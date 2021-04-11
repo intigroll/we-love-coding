@@ -1,16 +1,21 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
+import { MatSidenav } from '@angular/material/sidenav';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 
 import LayoutSizeService from 'src/app/services/layout-size.service';
-import OpenSidenavService from 'src/app/services/open-sidenav.service';
 import { LayoutSizes } from 'src/app/types/layoutSizes/layout-sizes';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.css'],
-  providers: [LayoutSizeService, OpenSidenavService],
+  providers: [LayoutSizeService],
 })
 export default class HeaderComponent implements OnInit, OnDestroy {
   lssSubscription: Subscription = new Subscription();
@@ -24,11 +29,12 @@ export default class HeaderComponent implements OnInit, OnDestroy {
     large: false,
   };
 
-  opened: boolean = false;
+  opened: boolean = true;
+
+  @ViewChild(MatSidenav) sidenav!: MatSidenav;
 
   constructor(
     private lss: LayoutSizeService,
-    private oss: OpenSidenavService,
     private router: Router,
     private activatedRoute: ActivatedRoute,
   ) {
@@ -40,21 +46,26 @@ export default class HeaderComponent implements OnInit, OnDestroy {
       .subscribe((currentLayoutSizes: LayoutSizes) => {
         this.currentLayoutSizes = currentLayoutSizes;
       });
-    this.ossSubscription = this.oss.sidenavStatusChanged
-      .subscribe((currentStatus: boolean) => {
-        this.opened = currentStatus;
-      });
+    // this.ossSubscription = this.oss.sidenavStatusChanged
+    //   .subscribe(() => {
+    //     this.opened = !this.opened;
+    //   });
   }
 
   ngOnDestroy(): void {
     this.lssSubscription.unsubscribe();
+    // this.ossSubscription.unsubscribe();
   }
 
   onClick(): void {
-    this.oss.changeSidenavStatus();
+    // this.oss.changeSidenavStatus(this.opened);
   }
 
   navigate(): void {
     this.router.navigate(['/']);
+  }
+
+  toggle(sidenav: any) {
+    sidenav.toggle();
   }
 }

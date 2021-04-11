@@ -5,8 +5,10 @@
     </mat-select>
   </mat-form-field>
 </div>
-<mat-list *ngFor="let artist of lastFmGeoTopArtists">
-  <div class="app-musician-list-view-container">
-    <app-musician-list-item [artist]="artist"></app-musician-list-item>
-  </div>
-</mat-list>
+<div [@listAnimation]="lastFmGeoTopArtists.length">
+  <mat-list *ngFor="let artist of lastFmGeoTopArtists">
+    <div class="app-musician-list-view-container">
+      <app-musician-list-item [artist]="artist"></app-musician-list-item>
+    </div>
+  </mat-list>
+</div>

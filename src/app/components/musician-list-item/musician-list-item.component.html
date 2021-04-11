@@ -1,22 +1,21 @@
-<mat-grid-list cols="12" rowHeight="3em">
-  <div (click)="openDetails(artist.name)">
-    <mat-grid-tile
-      [colspan]="bandlogo.cols"
-      [rowspan]="bandlogo.rows"
-      [style.background]="'#fff'">
+<div class="tile-container">
+  <div class="tile-band">
+    <div class="tile-bandlogo">
       <img src="{{artist.image[1].path}}">
-    </mat-grid-tile>
-    <mat-grid-tile
-      [colspan]="bandname.cols"
-      [rowspan]="bandname.rows"
-      [style.background]="'#fff'">
-        {{artist.name}} (<a (click)="goTo(artist.url)">Show on LastFM</a>)
-    </mat-grid-tile>
-    <mat-grid-tile
-      [colspan]="info.cols"
-      [rowspan]="info.rows"
-      [style.background]="'#fff'">
-        Zuhöhrer: {{artist.listeners}}
-    </mat-grid-tile>
+    </div>
   </div>
-</mat-grid-list>
+  <div class="tile-band-information">
+    <div class="tile-band-name">
+      <span>Bandname: {{artist.name}}</span>
+    </div>
+    <div class="tile-band-listeners">
+      <span>Zuhörer: {{artist.listeners}}</span>
+    </div>
+    <div class="tile-band-details" (click)="openDetails(artist.name)">
+      <span>Öffne die Detail-Ansicht.</span>
+    </div>
+    <div class="tile-band-last-fm-link">
+      <span><a (click)="goTo(artist.url)">Auf LastFM anzeigen.</a></span>
+    </div>
+  </div>
+</div>

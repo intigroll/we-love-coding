@@ -1,43 +1,32 @@
-<h1>{{artistName}}</h1>
-<mat-grid-list cols="8" rowHeight="2em">
+<div>
+  <h1>{{artistName}}</h1>
+</div>
+<div class="tile-band-tags">
   <app-tag *ngFor="let tag of artistDetails.tags" [tag]="tag"></app-tag>
-</mat-grid-list>
-<mat-grid-list cols="8" rowHeight="2em">
-  <mat-grid-tile
-    [colspan]="bandlogo.cols"
-    [rowspan]="bandlogo.rows">
-    <img [src]="bandlogo.path">
-  </mat-grid-tile>
-  <mat-grid-tile
-    [colspan]="bandinfo.cols"
-    [rowspan]="bandinfo.rows">
-    <a (click)="goTo(artistDetails.url)" title="Auf LastFM öffnen">{{artistDetails.name}} </a>
-  </mat-grid-tile>
-  <mat-grid-tile
-    [colspan]="bandinfo.cols"
-    [rowspan]="bandinfo.rows">
-    <span>Zuhörer: {{artistDetails.stats.listeners}}</span>
-  </mat-grid-tile>
-  <mat-grid-tile
-    [colspan]="bandinfo.cols"
-    [rowspan]="bandinfo.rows">
-    <span>Insgesamt abgespielt: {{artistDetails.stats.playcount}}</span>
-  </mat-grid-tile>
-  <div class="simmilar-srtists">
-    <mat-grid-tile 
-      [colspan]="bandinfo.cols"
-      [rowspan]="bandinfo.rows"
-      *ngFor="let artist of artistDetails.similar.artist">
-      <div class="app-musician-list-view-container">
-        <span>{{artist.name}} </span>
-        <a (click)=navigate(artist.name)>(Mehr erfahren.)</a>
-      </div>
-    </mat-grid-tile>
+</div>
+<div class="tile-container">
+  <div class="tile-band">
+    <div class="tile-bandlogo">
+      <img [src]="bandlogo.path">
+    </div>
   </div>
-</mat-grid-list>
+  <div class="tile-band-information">
+    <div class="tile-band-name">
+      <span>Bandname: {{artistDetails.name}}</span>
+    </div>
+    <div class="tile-band-listeners">
+      <span>Zuhörer: {{artistDetails.stats.listeners}}</span>
+    </div>
+    <div class="tile-band-playcount">
+      <span>Insgesamt abgespielt: {{artistDetails.stats.playcount}}</span>
+    </div>
+    <div class="tile-band-last-fm-link">
+      <span><a (click)="goTo(artistDetails.url)">Auf LastFM anzeigen.</a></span>
+    </div>
+  </div>
+</div>
 <div class="summary">
-  <hr>
-  <h3>Zusammenfassung</h3>
+  <h2>Zusammenfassung</h2>
   <p>
     Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam 
     erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus
@@ -52,13 +41,15 @@
     aliquam erat volutpat.   
     Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis
     autem vel eum iriure dolor in hendrerit in vulputate velit esse
-</p>
-<a (click)="goTo(artistDetails.bio.summary)">
-  Mehr erfahren.
-</a>
-  <hr>
-  <h3>Biographie</h3>
+  </p>
   <p>
-    {{artistDetails.bio.content}}
+    <a cursour="pointer" (click)="goTo(artistDetails.bio.summary)">
+      Mehr erfahren.
+    </a>
   </p>
 </div>
+<hr>
+<h3>Biographie</h3>
+<p>
+  {{artistDetails.bio.content}}
+</p>
