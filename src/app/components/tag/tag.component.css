@@ -1,0 +1,69 @@
+.mat-grid-tile {
+  background-color: #fff;
+}
+
+.tag {
+  display: inline;
+  border-radius: 50px;
+  margin: 2px;
+  background-color: mediumturquoise;
+}
+
+.tag > p {
+  display: inline;
+  padding: 10px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.classic {
+  background-color: lightgreen;
+}
+
+.rock {
+  background-color: lightsalmon;
+}
+
+.glam {
+  background-color: lightsteelblue;
+}
+
+.hard {
+  background-color: mediumaquamarine;
+}
+
+.classic {
+  background-color: mediumvioletred;
+}
+
+.alternative {
+  background-color: midnightblue;
+}
+
+.britpop {
+  background-color: orange;
+}
+
+.accoustic {
+  background-color: orangered;
+}
+
+.british {
+  background-color: plum;
+}
+
+.singer-songwriter {
+  background-color: rebeccapurple;
+}
+
+.easy-listening {
+  background-color: powderblue;
+}
+
+.grindcore {
+  background-color: darkcyan;
+}
+
+.metal {
+  background-color: darkgrey;
+}

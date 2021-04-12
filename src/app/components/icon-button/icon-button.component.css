@@ -1,0 +1,10 @@
+@media (max-width: 600px) {
+  .sidenav-button {
+    width: 17em;
+    border: 1px solid #69f0ae;
+    box-shadow: 0px 0px 13px 0px #69f0ae;
+    margin-top: 10px;
+    margin-left: 11px;
+    background-color: transparent;
+  }
+}

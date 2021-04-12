@@ -1,4 +1,8 @@
 @import '@angular/material/prebuilt-themes/deeppurple-amber.css';
 
-html, body { height: 100%; }
+html, body { 
+  height: 100%; 
+  min-width: 200px;
+  background-color: #303030;
+}
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

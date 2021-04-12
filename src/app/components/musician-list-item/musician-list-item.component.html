@@ -1,0 +1,21 @@
+<div class="tile-container">
+  <div class="tile-band">
+    <div class="tile-bandlogo">
+      <img src="{{artist.image[1].path}}">
+    </div>
+  </div>
+  <div class="tile-band-information">
+    <div class="tile-band-name">
+      <span>Bandname: {{artist.name}}</span>
+    </div>
+    <div class="tile-band-listeners">
+      <span>Zuhörer: {{artist.listeners}}</span>
+    </div>
+    <div class="tile-band-details" (click)="openDetails(artist.name)">
+      <span>Öffne die Detail-Ansicht.</span>
+    </div>
+    <div class="tile-band-last-fm-link">
+      <span><a (click)="goTo(artist.url)">Auf LastFM anzeigen.</a></span>
+    </div>
+  </div>
+</div>

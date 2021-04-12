@@ -1,0 +1,34 @@
+<mat-toolbar color="primary">
+  <button 
+    *ngIf = "currentLayoutSizes.xsmall" 
+    aria-label = "navigation menu"
+    mat-fab mat-flat-button color = "primary"
+    (click) = "sidenav.toggle()"
+  >
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="mouse-on-title" (click)="navigate()" *ngIf = "!currentLayoutSizes.xsmall">We Love Coding</span>
+  <span class="mouse-on-title" (click)="navigate()" *ngIf = "currentLayoutSizes.xsmall">We &hearts; Coding</span>
+  <app-searchbar [expression] = "!currentLayoutSizes.xsmall"></app-searchbar>
+  <app-icon-button 
+    buttonText = "Vergleich" 
+    buttonIcon = "compare"
+    [expression] = "!currentLayoutSizes.xsmall" 
+  ></app-icon-button>
+</mat-toolbar>
+<mat-sidenav-container>
+  <mat-sidenav #sidenav *ngIf="!currentLayoutSizes.small">
+    <mat-nav-list>
+      <app-searchbar [expression]="currentLayoutSizes.small || currentLayoutSizes.xsmall"></app-searchbar>
+      <app-icon-button 
+        buttonText = "Vergleich" 
+        buttonIcon = "compare"
+        [expression] = "currentLayoutSizes.small || currentLayoutSizes.xsmall" 
+      ></app-icon-button>
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+<!-- <app-side-navigation [currentLayoutSizes]="currentLayoutSizes" [opened]="opened"></app-side-navigation> -->

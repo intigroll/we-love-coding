@@ -1,0 +1,14 @@
+<div class="app-musician-list-view-select">
+  <mat-form-field>
+    <mat-select #c (selectionChange)="onSelectionChanged(c.value)" [value]="selectedCountry">
+      <mat-option *ngFor="let country of countries" [value]="country.isoName">{{country.country}} ({{country.isoCode}})</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+<div [@listAnimation]="lastFmGeoTopArtists.length">
+  <mat-list *ngFor="let artist of lastFmGeoTopArtists">
+    <div class="app-musician-list-view-container">
+      <app-musician-list-item [artist]="artist"></app-musician-list-item>
+    </div>
+  </mat-list>
+</div>

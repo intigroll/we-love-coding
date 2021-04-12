@@ -22,13 +22,18 @@
                 "ts": "never",
                 "tsx": "never"
             }
-        ]
+        ],
+        "import/no-unresolved": "off",
+        "no-unused-vars":"warn",
+        "no-useless-constructor":"warn",
+        "no-restricted-syntax": "off",
+        "class-methods-use-this": "off"
     },
     "settings": {
         "import/resolver": {
           "node": {
             "paths": ["src"],
-            "extensions": [".ts", ".tsx"]
+            "extensions": [".ts", ".tsx", ".component.ts", ".service.ts"]
           }
         }
     }

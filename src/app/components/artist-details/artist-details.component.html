@@ -1,0 +1,63 @@
+<div>
+  <h1>{{artistName}}</h1>
+</div>
+<div class="tile-band-tags">
+  <app-tag *ngFor="let tag of artistDetails.tags" [tag]="tag"></app-tag>
+</div>
+<div class="tile-container">
+  <div class="tile-band">
+    <div class="tile-bandlogo">
+      <img [src]="bandlogo.path">
+    </div>
+  </div>
+  <div class="tile-band-information">
+    <div class="tile-band-name">
+      <span>Bandname: {{artistDetails.name}}</span>
+    </div>
+    <div class="tile-band-listeners">
+      <span>Zuhörer: {{artistDetails.stats.listeners}}</span>
+    </div>
+    <div class="tile-band-playcount">
+      <span>Insgesamt abgespielt: {{artistDetails.stats.playcount}}</span>
+    </div>
+    <div class="tile-band-last-fm-link">
+      <span><a (click)="goTo(artistDetails.url)">Auf LastFM anzeigen.</a></span>
+    </div>
+  </div>
+</div>
+<div>
+  <h2>Top 5 Tracks</h2>
+  <app-track *ngFor="let track of artistTopTracks.toptracks" [track]="track"></app-track>
+</div>
+<div>
+  <h2>Top 5 Alben</h2>
+  <app-album *ngFor="let album of artistTopAlbums.topalbums" [album]="album"></app-album>
+</div>
+<div class="summary">
+  <h2>Zusammenfassung</h2>
+  <p>
+    Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam 
+    erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus
+    est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut 
+    labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd 
+    gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam 
+    nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores
+    et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.   
+    Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis
+    at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla 
+    facilisi. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna 
+    aliquam erat volutpat.   
+    Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis
+    autem vel eum iriure dolor in hendrerit in vulputate velit esse
+  </p>
+  <p>
+    <a cursour="pointer" (click)="goTo(artistDetails.bio.summary)">
+      Mehr erfahren.
+    </a>
+  </p>
+</div>
+<hr>
+<h3>Biographie</h3>
+<p>
+  {{artistDetails.bio.content}}
+</p>
