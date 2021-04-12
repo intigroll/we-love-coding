@@ -1,2 +1,2 @@
-export const LAST_FM_BASE_URL: string = 'http://ws.audioscrobbler.com/2.0/';
-export const CORS_PROXY_BASE_URL: string = 'http://localhost:8080/';
+// eslint-disable-next-line import/prefer-default-export
+export const LAST_FM_BASE_URL: string = 'https://ws.audioscrobbler.com/2.0/';
