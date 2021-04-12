@@ -8,3 +8,7 @@ export const getSearchResultsForGivenArtist = (apikey: string, artistToLookFor: 
 export const getSearchResultsForGivenArtistInXML = (apikey: string, artistToLookFor: string) => `?method=artist.search&artist=${artistToLookFor}&api_key=${apikey}`;
 export const getArtistDetails = (apikey: string, artistName: string) => `?method=artist.getinfo&artist=${artistName}&api_key=${apikey}&lang="de"&format=json`;
 export const getArtistDetailsInXML = (apikey: string, artistName: string) => `?method=artist.getinfo&artist=${artistName}&api_key=${apikey}&lang="de"`;
+export const getArtistGetTopAlbums = (apikey: string, artistName: string) => `?method=artist.gettopalbums&artist=${artistName}&api_key=${apikey}&format=json`;
+export const getArtistGetTopAlbumsInXML = (apikey: string, artistName: string) => `?method=artist.gettopalbums&artist=${artistName}&api_key=${apikey}`;
+export const getArtistGetTopTracks = (apikey: string, artistName: string) => `?method=artist.gettoptracks&artist=${artistName}&api_key=${apikey}&format=json`;
+export const getArtistGetTopTracksInXML = (apikey: string, artistName: string) => `?method=artist.gettoptracks&artist=${artistName}&api_key=${apikey}`;

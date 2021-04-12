@@ -15,12 +15,24 @@ import {
   getSearchResultsForGivenArtist,
   getArtistDetails,
   getArtistDetailsInXML,
+  getArtistGetTopTracks,
+  getArtistGetTopAlbums,
+  getArtistGetTopTracksInXML,
+  getArtistGetTopAlbumsInXML,
 } from '../consts/last-fm-urls';
 import { LastFmArtistDetails } from '../types/LastFmArtistDetails/last-fm-artist-details';
 import { LastFmArtistsDTO } from '../types/lastFmArtists/last-fm-artists-dto';
 import { LastFmGeoTopArtistsDTO } from '../types/LastFmGeoTopArtists/last-fm-geo-top-artists';
+import { LastFmAlbum } from '../types/lastFmTopAlbums/lastFmAlbum/last-fm-album';
+import { LastFmTrack } from '../types/lastFmTopTracks/lastFmTrack/last-fm-track';
 import { LastFmSearchArtistResults } from '../types/SearchResults/last-fm-search-artist-results';
-import { parseLastFmArtistDetailsFromXML, parseLastFmArtistsDtoFromXML, parseLastFmGeoTopArtistsDtoFromXML } from '../utility/xml-parsing';
+import {
+  parseLastFmArtistDetailsFromXML,
+  parseLastFmArtistsDtoFromXML,
+  parseLastFmGeoTopArtistsDtoFromXML,
+  parseLastFmTopAlbumsFromXML,
+  parseLastFmTopTracksFromXML,
+} from '../utility/xml-parsing';
 
 @Injectable()
 export default class LastFmHttpService {
@@ -61,9 +73,47 @@ export default class LastFmHttpService {
     );
   }
 
-  getArtistDetails(artistName: string): Observable<any> {
-    return this.httpClient.get<any>(
+  getArtistDetails(artistName: string): Observable<LastFmArtistDetails> {
+    return this.httpClient.get<LastFmArtistDetails>(
       LAST_FM_BASE_URL + getArtistDetails(LastFmApiSettings.apikey, artistName),
+      HTTP_HEADER,
+    );
+  }
+
+  getArtistTags(artist: string): Observable<any> {
+    return this.httpClient.get<any>(
+      LAST_FM_BASE_URL + getArtistTags(
+        LastFmApiSettings.apikey, artist, LastFmApiSettings.registeredTo,
+      ),
+      HTTP_HEADER,
+    );
+  }
+
+  getFastlyFreeletImageByUrl(url: string): Observable<any> {
+    return this.httpClient.get<any>(
+      getFastlyFreeletImageByUrl(url),
+      HTTP_HEADER,
+    );
+  }
+
+  getArtistTopTracks(artistName: string): Observable<any> {
+    HTTP_HEADER.params = {
+      page: 1,
+      limit: 5,
+    };
+    return this.httpClient.get<any>(
+      LAST_FM_BASE_URL + getArtistGetTopTracks(LastFmApiSettings.apikey, artistName),
+      HTTP_HEADER,
+    );
+  }
+
+  getArtistTopAlbums(artistName: string): Observable<any> {
+    HTTP_HEADER.params = {
+      page: 1,
+      limit: 5,
+    };
+    return this.httpClient.get<any>(
+      LAST_FM_BASE_URL + getArtistGetTopAlbums(LastFmApiSettings.apikey, artistName),
       HTTP_HEADER,
     );
   }
@@ -141,19 +191,47 @@ export default class LastFmHttpService {
     );
   }
 
-  getArtistTags(artist: string): Observable<any> {
-    return this.httpClient.get<any>(
-      LAST_FM_BASE_URL + getArtistTags(
-        LastFmApiSettings.apikey, artist, LastFmApiSettings.registeredTo,
-      ),
-      HTTP_HEADER,
+  getArtistTopTracksInXML(artistName: string): Observable<LastFmTrack[]> {
+    return from(
+      new Promise<LastFmTrack[]>((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', LAST_FM_BASE_URL + getArtistGetTopTracksInXML(LastFmApiSettings.apikey, artistName));
+        xhr.responseType = 'document';
+        xhr.send();
+        xhr.onload = () => {
+          if (xhr.status === 200) {
+            const artistDetails: LastFmTrack[] = parseLastFmTopTracksFromXML(
+              xhr.response,
+              5,
+            );
+            resolve(artistDetails);
+          } else {
+            reject(xhr.statusText);
+          }
+        };
+      }),
     );
   }
 
-  getFastlyFreeletImageByUrl(url: string): Observable<any> {
-    return this.httpClient.get<any>(
-      getFastlyFreeletImageByUrl(url),
-      HTTP_HEADER,
+  getArtistTopAlbumsInXML(artistName: string): Observable<LastFmAlbum[]> {
+    return from(
+      new Promise<LastFmAlbum[]>((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', LAST_FM_BASE_URL + getArtistGetTopAlbumsInXML(LastFmApiSettings.apikey, artistName));
+        xhr.responseType = 'document';
+        xhr.send();
+        xhr.onload = () => {
+          if (xhr.status === 200) {
+            const artistDetails: LastFmAlbum[] = parseLastFmTopAlbumsFromXML(
+              xhr.response,
+              5,
+            );
+            resolve(artistDetails);
+          } else {
+            reject(xhr.statusText);
+          }
+        };
+      }),
     );
   }
 }

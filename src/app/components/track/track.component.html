@@ -1,0 +1,21 @@
+<div class="tile-container">
+  <div class="tile-track">
+    <div class="tile-bandlogo">
+      <img [src]="track.image[1].path">
+    </div>
+  </div>
+  <div class="tile-track-information">
+    <div class="tile-band-name">
+      <span>Track: {{track.name}}</span>
+    </div>
+    <div class="tile-band-listeners">
+      <span>Zuhörer: {{track.listeners}}</span>
+    </div>
+    <div class="tile-band-playcount">
+      <span>Insgesamt abgespielt: {{track.playcount}}</span>
+    </div>
+    <div class="tile-track-last-fm-link">
+      <span><a (click)="goTo(track.url)">Auf LastFM hören.</a></span>
+    </div>
+  </div>
+</div>

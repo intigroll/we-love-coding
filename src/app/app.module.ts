@@ -26,6 +26,8 @@ import MusicianListViewComponent from './components/musician-list-view/musician-
 import MusicianListItemComponent from './components/musician-list-item/musician-list-item.component';
 import ArtistDetailsComponent from './components/artist-details/artist-details.component';
 import TagComponent from './components/tag/tag.component';
+import TrackComponent from './components/track/track.component';
+import AlbumComponent from './components/album/album.component';
 
 @NgModule({
   declarations: [
@@ -38,6 +40,8 @@ import TagComponent from './components/tag/tag.component';
     MusicianListItemComponent,
     ArtistDetailsComponent,
     TagComponent,
+    TrackComponent,
+    AlbumComponent,
   ],
   imports: [
     BrowserModule,

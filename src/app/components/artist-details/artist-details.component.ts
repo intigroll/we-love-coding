@@ -4,7 +4,10 @@ import { Subscription } from 'rxjs';
 
 import LastFmHttpService from 'src/app/services/last-fm-http.service';
 import { LastFmArtistDetails } from 'src/app/types/LastFmArtistDetails/last-fm-artist-details';
-import { LastFmArtistImageDTO } from 'src/app/types/lastFmArtists/lastFmArtist/lastFmArtistImage/last-fm-image-dto';
+import { LastFmTopAlbums } from 'src/app/types/lastFmTopAlbums/last-fm-top-albums';
+import { LastFmAlbum } from 'src/app/types/lastFmTopAlbums/lastFmAlbum/last-fm-album';
+import { LastFmTopTracks } from 'src/app/types/lastFmTopTracks/last-fm-artist-top-tracks';
+import { LastFmTrack } from 'src/app/types/lastFmTopTracks/lastFmTrack/last-fm-track';
 
 @Component({
   selector: 'app-artist-details',
@@ -40,17 +43,16 @@ export default class ArtistDetailsComponent implements OnInit, OnDestroy {
     },
   };
 
-  bandlogo = {
-    cols: 4,
-    rows: 9,
-    path: '',
-    fixedWidth: true,
-    width: '20',
+  artistTopTracks: LastFmTopTracks = {
+    toptracks: [],
   }
 
-  bandinfo = {
-    cols: 4,
-    rows: 1,
+  artistTopAlbums: LastFmTopAlbums = {
+    topalbums: [],
+  }
+
+  bandlogo = {
+    path: '',
   }
 
   constructor(
@@ -66,6 +68,8 @@ export default class ArtistDetailsComponent implements OnInit, OnDestroy {
       .subscribe((params) => {
         this.artistName = params['artist.name'];
         this.fetchArtistDetails();
+        this.fetchArtistTopTracks();
+        this.fetchArtistTopAlbums();
       });
   }
 
@@ -78,6 +82,20 @@ export default class ArtistDetailsComponent implements OnInit, OnDestroy {
       .subscribe((data: LastFmArtistDetails) => {
         this.artistDetails = data;
         this.bandlogo.path = this.getImagePath('large');
+      });
+  }
+
+  fetchArtistTopTracks() {
+    return this.lfh.getArtistTopTracksInXML(this.artistName)
+      .subscribe((data: LastFmTrack[]) => {
+        this.artistTopTracks.toptracks = data;
+      });
+  }
+
+  fetchArtistTopAlbums() {
+    return this.lfh.getArtistTopAlbumsInXML(this.artistName)
+      .subscribe((data: LastFmAlbum[]) => {
+        this.artistTopAlbums.topalbums = data;
       });
   }
 

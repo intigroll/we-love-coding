@@ -1,0 +1,18 @@
+<div class="tile-container">
+  <div class="tile-album">
+    <div class="tile-album">
+      <img [src]="album.image[1].path">
+    </div>
+  </div>
+  <div class="tile-album-information">
+    <div class="tile-album-name">
+      <span>Album: {{album.name}}</span>
+    </div>
+    <div class="tile-album-listeners">
+      <span>Insgesamt abgespielt: {{album.playcount}}</span>
+    </div>
+    <div class="tile-album-last-fm-link">
+      <span><a (click)="goTo(album.url)">Auf LastFM anzeigen.</a></span>
+    </div>
+  </div>
+</div>

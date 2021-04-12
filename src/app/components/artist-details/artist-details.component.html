@@ -25,6 +25,14 @@
     </div>
   </div>
 </div>
+<div>
+  <h2>Top 5 Tracks</h2>
+  <app-track *ngFor="let track of artistTopTracks.toptracks" [track]="track"></app-track>
+</div>
+<div>
+  <h2>Top 5 Alben</h2>
+  <app-album *ngFor="let album of artistTopAlbums.topalbums" [album]="album"></app-album>
+</div>
 <div class="summary">
   <h2>Zusammenfassung</h2>
   <p>

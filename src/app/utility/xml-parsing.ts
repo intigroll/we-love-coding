@@ -1,10 +1,13 @@
 import { LastFmArtistDetails } from '../types/LastFmArtistDetails/last-fm-artist-details';
 import { LastFmArtistsDTO } from '../types/lastFmArtists/last-fm-artists-dto';
 import { LastFmArtistDTO } from '../types/lastFmArtists/lastFmArtist/last-fm-artist-dto';
+import { LastFmArtistImage } from '../types/lastFmArtists/lastFmArtist/lastFmArtistImage/last-fm-artist-image';
 import { LastFmArtistImageDTO } from '../types/lastFmArtists/lastFmArtist/lastFmArtistImage/last-fm-image-dto';
 import { LastFmGeoTopArtistsDTO } from '../types/LastFmGeoTopArtists/last-fm-geo-top-artists';
 import { LastFmGeoTopArtistDTO } from '../types/LastFmGeoTopArtists/lastFmGeoTopArtist/last-fm-geo-top-artist-dto';
 import { LastFmGeoTopArtistImageDTO } from '../types/LastFmGeoTopArtists/lastFmGeoTopArtist/lastFmGeoTopArtistImage/last-fm-geo-top-artist-image-dto';
+import { LastFmAlbum } from '../types/lastFmTopAlbums/lastFmAlbum/last-fm-album';
+import { LastFmTrack } from '../types/lastFmTopTracks/lastFmTrack/last-fm-track';
 import { Link } from '../types/Link/link';
 import { SimilarLastFmArtists } from '../types/SimilarLastFmArtists/similar-last-fm-artists';
 import { SimilarLastFmArtist } from '../types/SimilarLastFmArtists/SimilarLastFmArtist/similar-last-fm-artist';
@@ -158,4 +161,60 @@ export const parseLastFmArtistsDtoFromXML = (
     artist: lastFmArtistDTO,
   };
   return lastFmArtistsDTO;
+};
+
+export const parseLastFmTopTracksFromXML = (
+  xml: XMLDocument,
+  upperBorder: number,
+): LastFmTrack[] => {
+  const toptracks = xml.getElementsByTagName('toptracks')[0].getElementsByTagName('track');
+  const lastFmTopTracks: LastFmTrack[] = [];
+  for (let i = 0; i < upperBorder; i += 1) {
+    const lastFmTrackImages: LastFmArtistImage[] = [];
+    const images = toptracks[0].getElementsByTagName('image');
+    for (let j = 0; j < images.length; j += 1) {
+      lastFmTrackImages.push({
+        size: images[j].getAttribute('size') || '',
+        path: images[j].innerHTML || '',
+      });
+    }
+    lastFmTopTracks.push({
+      image: lastFmTrackImages,
+      listeners: Number(toptracks[i].getElementsByTagName('listeners')[0].innerHTML) || -1,
+      mbid: toptracks[i].getElementsByTagName('mbid')[0].innerHTML || '',
+      name: toptracks[i].getElementsByTagName('name')[0].innerHTML || '',
+      playcount: Number(toptracks[i].getElementsByTagName('playcount')[0].innerHTML) || -1,
+      streamable: Number(toptracks[i].getElementsByTagName('streamable')[0].innerHTML),
+      url: toptracks[i].getElementsByTagName('url')[0].innerHTML || '',
+    });
+  }
+
+  return lastFmTopTracks;
+};
+
+export const parseLastFmTopAlbumsFromXML = (
+  xml: XMLDocument,
+  upperBorder: number,
+): LastFmAlbum[] => {
+  const topalbums = xml.getElementsByTagName('topalbums')[0].getElementsByTagName('album');
+  const lastFmTopAlbums: LastFmAlbum[] = [];
+  for (let i = 0; i < upperBorder; i += 1) {
+    const lastFmAlbumImages: LastFmArtistImage[] = [];
+    const images = topalbums[0].getElementsByTagName('image');
+    for (let j = 0; j < images.length; j += 1) {
+      lastFmAlbumImages.push({
+        size: images[j].getAttribute('size') || '',
+        path: images[j].innerHTML || '',
+      });
+    }
+    lastFmTopAlbums.push({
+      image: lastFmAlbumImages,
+      mbid: topalbums[i].getElementsByTagName('mbid')[0].innerHTML || '',
+      name: topalbums[i].getElementsByTagName('name')[0].innerHTML || '',
+      playcount: Number(topalbums[i].getElementsByTagName('playcount')[0].innerHTML) || -1,
+      url: topalbums[i].getElementsByTagName('url')[0].innerHTML || '',
+    });
+  }
+
+  return lastFmTopAlbums;
 };

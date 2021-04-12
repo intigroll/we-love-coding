@@ -27,9 +27,11 @@ Die Last-FM-API stellt keine Pfade zu den tatsächlichen Artworks der Künstler 
 ### Anforderung
 Die Detail-Ansicht soll ein Portfolio des gewählten Künstler enthalten. Darzustellen sind der Name, das Banner-Image, Anzahl der Zuhörer und der Abspielungen. Es sollen weiterhin Meta-Informationen und die Top Fünf der Alben und die Top Fünf der Lieder des Künstlers dargestellt werden.
 ### Umsetzung
-Die Abfrage der Informationen erfolgt über die REST-API-Funktion _artist.getInfo_. Die Darstellung erfolgt in einer selbsterstellten _<div></div>_-Komponente.
+Die Abfrage der Informationen erfolgt über die REST-API-Funktion _artist.getInfo_. Die Darstellung erfolgt in einer selbsterstellten _<div></div>_-Komponente. Die Top Fünf der Alben und Tracks werden über die REST-API-Methode, _artist.getTopTracks_ und _artist.getTopAlbums_ abgefragt und mit entsprechend dargestellt.
 ### Probleme
 Auch hier liefert die REST-API nur Bildpfade zu dem Platzhalter-Bild. Die Biografie und die Zusammenfassung der Biografie des Künstlers ist nicht möglich. Das _\<content\>\</content\>_-Element der Response ist stets leer und das _\<summary\>\</summary\>_-Element enthält lediglich einen Link zur entsprechenden LastFM-Seite. Interessanterweise enthält das Ergebnis der Abfrage über den _Advanced RestClient_ die komplette Biografie und die Zusammenfassung des Künstler. Es war mir jedoch noch nicht möglich, herauszufinden wieso das so ist. Ich vermute jedoch eine entsprechenden Einstellung seitens der Server-Konfiguration.
+#### Hinweis
+Die Artworks der Top Fünf Alben scheinen zu funktionieren.
 ### Bonus
 Darstellung der Tags des Künstlers in verschiedenen Farben (oder einer Default-Farbe).
 
